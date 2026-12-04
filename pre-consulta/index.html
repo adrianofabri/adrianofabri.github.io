@@ -198,9 +198,13 @@ async function carregarLogo(){
 }
 
 /* ---------- mensagem / whatsapp ---------- */
+/* ---------- link do paciente (domínio próprio) ---------- */
+/* O servidor ainda devolve o endereço antigo (github.io); aqui ele é trocado pelo domínio próprio. */
+const DOMINIO_PRECONSULTA="https:\/\/adrianodomingues.app/preconsulta/";
+const linkPaciente=l=>String(l||"").replace(/^https?:\/\/(www\.)?adrianofabri\.github\.io\/preconsulta[/]/i,DOMINIO_PRECONSULTA);
 function mensagem(it){
   const pn=titulo(it.nome).split(" ")[0];
-  return String(cfg.msg||"").replace(/\{nome\}/g,pn).replace(/\{link\}/g,it.link).replace(/\{dias\}/g,cfg.dias||30).replace(/\{medico\}/g,cfg.medico||"");
+  return String(cfg.msg||"").replace(/\{nome\}/g,pn).replace(/\{link\}/g,()=>linkPaciente(it.link)).replace(/\{dias\}/g,cfg.dias||30).replace(/\{medico\}/g,cfg.medico||"");
 }
 const waUrl=it=>"https:\/\/wa.me/"+it.whats+"?text="+encodeURIComponent(mensagem(it)); // sem barra dupla literal: o Apps Script corta o que vem depois dela
 const fmtWhats=w=>{const d=String(w||"").replace(/^55/,"");return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:w};
@@ -210,7 +214,7 @@ async function copiar(t,btn){
   if(btn){const o=btn.textContent;btn.textContent=ok?"Copiado ✓":"Selecione e copie";setTimeout(()=>btn.textContent=o,1600)}
 }
 function linkAcoes(it){
-  return `<div class="linkbox">${esc(it.link)}</div>
+  return `<div class="linkbox">${esc(linkPaciente(it.link))}</div>
   <div class="actions"><a class="btn wa small" href="${esc(waUrl(it))}">Enviar pelo WhatsApp</a>
   <button class="btn ghost small" data-act="copy-msg" data-id="${esc(it.token)}" type="button">Copiar mensagem</button>
   <button class="btn ghost small" data-act="copy-link" data-id="${esc(it.token)}" type="button">Copiar link</button></div>`;
@@ -242,7 +246,7 @@ async function acao(t){
   const {act,id}=t.dataset, it=itens.find(x=>x.token===id);
   if(act==="toggle"){aberto=aberto===id?null:id;confirmando=null;pront=null;render();return}
   if(act==="copy-msg") return copiar(mensagem(it),t);
-  if(act==="copy-link") return copiar(it.link,t);
+  if(act==="copy-link") return copiar(linkPaciente(it.link),t);
   if(act==="pront"){pront=pront===id?null:id;render();if(pront)$("pr-"+id).focus();return}
   if(act==="copy-pront"||act==="copy-all") return copiarPront(it,t);
   if(act==="pdf") return abrirRelatorio(it);
