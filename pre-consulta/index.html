@@ -138,7 +138,7 @@ tr:last-child td{border-bottom:0}
 
     <section>
       <div class="toolbar">
-        <input id="busca" type="search" placeholder="Buscar paciente…">
+        <input id="busca" type="search" placeholder="Buscar por nome, CPF ou telefone…">
         <select id="filtro">
           <option value="todas">Todas</option>
           <option value="Enviado">Aguardando resposta</option>
@@ -267,7 +267,8 @@ function render(){
   $("st-ok").textContent=itens.filter(i=>i.status==="Revisado").length;
   const q=semAc($("busca").value.trim()), f=$("filtro").value;
   const ordem={Respondido:0,Enviado:1,Revisado:2,Expirado:3,Cancelado:4};
-  const vis=itens.filter(i=>(!q||semAc(i.nome).includes(q))&&(f==="todas"||i.status===f))
+  const qd=q.replace(/\D/g,""), docs=i=>{const c=(i.resp&&i.resp.campos)||{};return String((c.cpf||"")+" "+(c.telefone||"")).replace(/\D/g,"")};
+  const vis=itens.filter(i=>(!q||semAc(i.nome).includes(q)||(qd.length>=4&&docs(i).includes(qd)))&&(f==="todas"||i.status===f))
     .sort((a,b)=>(ordem[a.status]-ordem[b.status])||chave(b).localeCompare(chave(a)));
   if(!itens.length){$("lista").innerHTML=`<div class="empty"><b>Nenhuma pré-consulta ainda</b>Gere o primeiro link no painel ao lado.</div>`;return}
   if(!vis.length){$("lista").innerHTML=`<div class="empty"><b>Nada encontrado</b>Ajuste a busca ou o filtro.</div>`;return}
@@ -332,7 +333,12 @@ const NOTA_EFCA="EFCA – Escala de Fenótipos de Comportamento Alimentar (Anger
 function corpoResp(it){
   const d=derivados(it), r=it.resp||{}, ef=efcaHtml(r.efca), tk=esc(it.token);
   const k=(l,n,s,hl)=>`<div class="kpi${hl?" hl":""}"><span class="l">${l}</span><span class="n">${n}</span>${s?`<span class="s">${s}</span>`:""}</div>`;
-  const kp=`<div class="kpis">
+  const idf=d.c.cpf||d.c.telefone||d.c.cep?`<div class="kpis" style="margin-bottom:10px">
+    ${k("CPF",`<span style="font-family:var(--f-body);font-size:1.05rem;font-variant-numeric:tabular-nums">${esc(d.c.cpf||"não informado")}</span>`)}
+    ${k("Telefone",`<span style="font-family:var(--f-body);font-size:1.05rem;font-variant-numeric:tabular-nums">${esc(d.c.telefone||"não informado")}</span>`)}
+    ${k("CEP",`<span style="font-family:var(--f-body);font-size:1.05rem;font-variant-numeric:tabular-nums">${esc(d.c.cep||"não informado")}</span>`)}
+  </div>`:"";
+  const kp=`${idf}<div class="kpis">
     ${k("Idade",d.idade!=null?d.idade+" anos":"–",d.c.nascimento?br(d.c.nascimento):"")}
     ${k("Sexo",esc(d.c.sexo||"–"))}
     ${k("Peso referido",d.peso?fmt(d.peso)+" kg":"–",d.max?"máx. "+fmt(d.max)+" kg":"")}
@@ -366,7 +372,7 @@ function corpoResp(it){
 /* ---------- prontuário ---------- */
 const SEC_PRONT={"Seu objetivo":"OBJETIVO","Histórico de peso":"HISTÓRICO PONDERAL","Comorbidades e doenças prévias":"COMORBIDADES / DOENÇAS PRÉVIAS","Segurança do tratamento":"COMORBIDADES / DOENÇAS PRÉVIAS","Sua saúde":"ANTECEDENTES PESSOAIS","Remédios e histórico familiar":"MEDICAÇÕES E ANTECEDENTES","Remédios e alergias":"MEDICAÇÕES E ALERGIAS","Rotina e hábitos":"HÁBITOS DE VIDA","Saúde da mulher":"HISTÓRIA GINECOLÓGICA","Alimentação":"HISTÓRIA ALIMENTAR","Exames e finalização":"OBSERVAÇÕES DO PACIENTE","Exames (opcional)":"OBSERVAÇÕES DO PACIENTE"};
 const ORD_PRONT=["OBJETIVO","HISTÓRICO PONDERAL","COMORBIDADES / DOENÇAS PRÉVIAS","ANTECEDENTES PESSOAIS","MEDICAÇÕES E ANTECEDENTES","MEDICAÇÕES E ALERGIAS","HISTÓRIA GINECOLÓGICA","HÁBITOS DE VIDA","HISTÓRIA ALIMENTAR"];
-const FORA=["nome","nascimento","sexo","profissao","cidade","email","peso","altura","peso_desejado","peso_max"];
+const FORA=["nome","nascimento","cpf","telefone","cep","sexo","profissao","cidade","email","peso","altura","peso_desejado","peso_max"];
 const MULTI=["objetivos","tratamentos","familia"];
 const DESTAQUE=["seguranca","doencas","medicacoes","alergias","bariatrica_txt","gestacao"];
 const SIGLAS=/\b(glp-1|trh|nem|dn|imc|efca|lgpd|aco|sop|dm|has|avc)\b/gi;
@@ -377,7 +383,7 @@ function prontModelo(it){
   const d=derivados(it), r=it.resp||{}, c=d.c, B=[];
   const quando=br((r.enviadoEm||"").slice(0,10));
   const nome=c.nome?titulo(c.nome):titulo(it.nome);
-  B.push({h:"IDENTIFICAÇÃO",l:[["Paciente",nome,1],["Idade",d.idade!=null?`${d.idade} anos (DN ${br(c.nascimento)})`:""],["Sexo",c.sexo],["Profissão",c.profissao],["Cidade",c.cidade],["E-mail",c.email]]});
+  B.push({h:"IDENTIFICAÇÃO",l:[["Paciente",nome,1],["CPF",c.cpf],["Idade",d.idade!=null?`${d.idade} anos (DN ${br(c.nascimento)})`:""],["Sexo",c.sexo],["Telefone",c.telefone],["Profissão",c.profissao],["Cidade",c.cidade],["CEP",c.cep],["E-mail",c.email]]});
   const perda=d.peso&&d.desejado&&d.peso>d.desejado?` (meta de perda: ${fmt(d.peso-d.desejado)} kg; ${fmt((d.peso-d.desejado)/d.peso*100)}%)`:"";
   B.push({h:"ANTROPOMETRIA (REFERIDA PELO PACIENTE)",l:[["Peso",d.peso?fmt(d.peso)+" kg":""],["Altura",d.alt?fmt(d.alt/100,2)+" m":""],["IMC",d.imc?`${fmt(d.imc,1)} kg/m² – ${IMC_CLS(d.imc)}`:"",1],["Peso desejado",d.desejado?fmt(d.desejado)+" kg"+perda:""],["Maior peso",d.max?fmt(d.max)+" kg":""]]});
   const al=alertasDe(it);
@@ -427,10 +433,10 @@ function htmlPdf(it,lg){
   const mapa={}; (r.secoes||[]).forEach(s=>s.itens.forEach(i=>{mapa[i.id]=i.r}));
   const v=id=>mapa[id]&&!/^(nenhum[a]?|nenhum \/ não sei|não)$/i.test(String(mapa[id]).trim())?mapa[id]:"";
   /* faixa do paciente */
-  const linhaId=[d.idade!=null?`${d.idade} anos`:"",c.nascimento?`DN ${br(c.nascimento)}`:"",c.sexo,c.profissao,c.cidade].filter(Boolean).map(esc).join(" &nbsp;·&nbsp; ");
+  const linhaId=[d.idade!=null?`${d.idade} anos`:"",c.nascimento?`DN ${br(c.nascimento)}`:"",c.sexo,c.profissao,c.cidade,c.cep?`CEP ${c.cep}`:""].filter(Boolean).map(esc).join(" &nbsp;·&nbsp; ");
   const faixa=`<table style="width:100%;border-collapse:collapse;margin:0 0 12px;border-top:3px solid ${GOLD};border-bottom:1px solid ${LINE}"><tr>
     <td bgcolor="${SOFT}" style="padding:11px 14px"><div style="font-size:7.5pt;letter-spacing:.2em;color:${G};font-weight:bold">PACIENTE</div>
-      <div style="font-size:15pt;margin:2px 0 3px;color:${INK}">${esc(c.nome||titulo(it.nome))}</div><div style="font-size:9pt;color:${MUT}">${linhaId||"&nbsp;"}</div></td>
+      <div style="font-size:15pt;margin:2px 0 3px;color:${INK}">${esc(c.nome||titulo(it.nome))}</div><div style="font-size:9pt;color:${MUT}">${linhaId||"&nbsp;"}</div>${c.cpf||c.telefone?`<div style="font-size:9pt;color:${INK};margin-top:3px">${[c.cpf?`CPF ${esc(c.cpf)}`:"",c.telefone?`Tel. ${esc(c.telefone)}`:""].filter(Boolean).join(" &nbsp;·&nbsp; ")}</div>`:""}</td>
     <td bgcolor="${SOFT}" style="padding:11px 14px;text-align:right;vertical-align:top;white-space:nowrap"><div style="font-size:7.5pt;letter-spacing:.2em;color:${G};font-weight:bold">RESPONDIDO EM</div>
       <div style="font-size:12pt;margin-top:2px;color:${INK}">${br(quando)||"–"}</div>${c.email?`<div style="font-size:8.5pt;color:${MUT};margin-top:3px">${esc(c.email)}</div>`:""}</td></tr></table>`;
   /* indicadores */
@@ -470,7 +476,7 @@ function htmlPdf(it,lg){
       <td style="vertical-align:top"><table style="width:100%;border-collapse:collapse">${barras}</table></td></tr></table>
     <div style="font-size:7pt;color:${MUT};margin-top:6px;line-height:1.4">${NOTA_EFCA}</div></div>`;}
   /* seções completas, em duas colunas quando curtas */
-  const FORA_PDF=["nome","nascimento","sexo","profissao","cidade","email","peso","altura","peso_desejado","peso_max"].concat(RES.filter(([,id])=>v(id)).map(([,id])=>id));
+  const FORA_PDF=["nome","nascimento","cpf","telefone","cep","sexo","profissao","cidade","email","peso","altura","peso_desejado","peso_max"].concat(RES.filter(([,id])=>v(id)).map(([,id])=>id));
   const card=s=>{const its=s.itens.filter(i=>!FORA_PDF.includes(i.id)); if(!its.length) return "";
     return `<div style="page-break-inside:avoid;margin:0 0 12px">${tit(esc(s.titulo))}<table style="width:100%;border-collapse:collapse;font-size:9pt">${its.map((i,k)=>`<tr style="border-bottom:1px solid #f1ece3"${k%2?` bgcolor="${ZEB}"`:""}><td style="width:46%;padding:4px 7px;color:${MUT};vertical-align:top">${esc(i.p)}</td><td style="padding:4px 7px;vertical-align:top;white-space:pre-wrap">${esc(i.r)}</td></tr>`).join("")}</table></div>`};
   const cards=(r.secoes||[]).map(card).filter(Boolean);
