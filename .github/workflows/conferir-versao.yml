@@ -1,0 +1,21 @@
+# Confere se nutricoreai.app (repo nutricore) e o painel pessoal (repo adrianofabri.github.io)
+# estão na mesma versão do NutriCore. Se um for atualizado e o outro não, este teste falha e o
+# GitHub manda e-mail. Gerado por apps/nutricore/publicar.py (fonte única); não editar à mão.
+name: Conferir versão do NutriCore
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 11 * * *'   # todo dia, 8h em Cuiabá
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar o outro repositório (publicação dos dois é feita em sequência)
+        if: github.event_name == 'push'
+        run: sleep 120
+      - run: python3 .github/conferir_versao.py
