@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NutriCore AI · novidades 0.12.24</title>
+<meta property="og:title" content="NutriCore AI · novidades 0.12.24">
+<meta property="og:description" content="Mais rápido, mais limpo e sem retrabalho">
+<meta property="og:image" content="https://adrianodomingues.app/informativos/v0.12.24/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://adrianodomingues.app/informativos/v0.12.24/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EE;--card:#fff;--ink:#1D1B18;--mut:#625C53;--line:#E4DDD0;--gold:#AD863B;--goldd:#8C6A2C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;border-top:6px solid var(--gold)}
+.w{max-width:620px;margin:0 auto;padding:22px 16px 48px}
+.ey{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:6px 0 4px}
+.dt{color:var(--mut);margin:0 0 18px;font-size:15px}
+.envio{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:18px;margin:0 0 22px;box-shadow:0 8px 28px rgba(60,45,20,.08)}
+.envio h2{margin:0 0 4px;font-size:20px}
+.envio p{margin:0 0 12px;color:var(--mut);font-size:15px}
+label{display:block;font-weight:500;font-size:15px;margin:0 0 6px}
+input{width:100%;font:18px Poppins,system-ui,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:#1F9D55;border-color:#1F9D55;color:#fff;font-size:18px}
+.btn.pri[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.passo{font-size:14px;color:var(--mut);margin-top:10px}
+.msg{min-height:22px;font-size:14px;color:var(--goldd);margin-top:8px}
+.imgs{display:grid;gap:16px}
+.imgs img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 8px 28px rgba(60,45,20,.12);background:#fff}
+.pdf{margin-top:18px}
+details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:500}
+pre{white-space:pre-wrap;font:15px/1.5 Poppins,system-ui,sans-serif;margin:10px 0 0}
+.rod{color:var(--mut);font-size:13px;margin-top:26px;text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+  <p class="ey" id="ey"></p>
+  <h1 id="tit"></h1>
+  <p class="dt" id="dt"></p>
+
+  <section class="envio" id="envio" hidden aria-labelledby="h-env">
+    <h2 id="h-env">Enviar para o grupo de clientes</h2>
+    <p>Envie para o seu próprio WhatsApp e depois encaminhe ao grupo. A mensagem já leva o texto e o link com as imagens.</p>
+    <label for="tel">Seu WhatsApp (com DDD)</label>
+    <input id="tel" type="tel" inputmode="tel" placeholder="(65) 99999-9999" autocomplete="tel">
+    <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar para meu WhatsApp</a>
+    <p class="passo">Depois, no WhatsApp, segure a mensagem, toque em Encaminhar e escolha o grupo.</p>
+    <button class="btn" id="share" type="button" hidden>Enviar as imagens (celular)</button>
+    <button class="btn" id="copia" type="button">Copiar texto</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <div class="imgs" id="imgs"></div>
+  <a class="btn pdf" id="pdf" href="#" download hidden>Baixar em PDF</a>
+  <details><summary>Ver o texto da mensagem</summary><pre id="txt"></pre></details>
+  <p class="rod">Dr. Adriano Fabri Domingues · MedConecta Brasil</p>
+</div>
+<script id="dados" type="application/json">{"app": "NutriCore AI", "versao": "0.12.24", "data": "05/12/2026", "titulo": "Mais rápido, mais limpo e sem retrabalho", "texto": "*NutriCore AI · novidades da versão 0.12.24* (05/12/2026)\n\nAtualizamos o NutriCore a partir do que vocês testaram. Veja o que mudou:\n\n1. *Seu nome já vem preenchido*: digitou a chave? Nome e telefone aparecem sozinhos.\n2. *“Meu perfil” organizado*: tarja verde quando está completo, vermelha quando falta algo.\n3. *Cadastro de pacientes em 2 blocos*: lista recolhível e dados do paciente separados.\n4. *Impressão sem cortar o rodapé*: margem Segura ou Máxima, e plano grande vira 2 folhas.\n5. *iPhone: PDF A4 pronto*: toque em Compartilhar / Imprimir e pronto.\n6. *Conferência de cálculos corrigida*: fim dos falsos alertas de g/kg.\n\nVeja as imagens com os detalhes:\nhttps://adrianodomingues.app/informativos/v0.12.24/\n\nSe a tela do app não mudar, abra: https://nutricoreai.app/?v1224\n\nDúvidas? Me chame no WhatsApp.\nDr. Adriano Fabri Domingues", "imagens": ["/informativos/v0.12.24/1.png", "/informativos/v0.12.24/2.png", "/informativos/v0.12.24/3.png"], "pdf": "/informativos/v0.12.24/novidades.pdf", "nome": "nutricore-ai-v0.12.24"}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('dados').textContent);
+const $=s=>document.querySelector(s);
+$('#ey').textContent=D.app+' · versão '+D.versao;
+$('#tit').textContent=D.titulo;
+$('#dt').textContent='Novidades de '+D.data;
+$('#txt').textContent=D.texto;
+D.imagens.forEach((src,i)=>{const im=document.createElement('img');im.src=src;im.alt='Novidades '+D.app+', imagem '+(i+1)+' de '+D.imagens.length;im.loading=i?'lazy':'eager';im.width=1080;im.height=1350;$('#imgs').append(im)});
+if(D.pdf){$('#pdf').href=D.pdf;$('#pdf').setAttribute('download',D.nome+'.pdf');$('#pdf').hidden=false}
+const q=new URLSearchParams(location.search);
+if(q.has('enviar')||location.hash==='#enviar'){
+  $('#envio').hidden=false;
+  const tel=$('#tel'),wa=$('#wa'),msg=t=>{$('#msg').textContent=t};
+  try{tel.value=localStorage.getItem('informativo-whats')||''}catch(e){}
+  const num=()=>{let d=tel.value.replace(/\D/g,'');if(d.startsWith('0'))d=d.slice(1);if(d.length===10||d.length===11)d='55'+d;return d.length>=12&&d.length<=13?d:''};
+  const atualiza=()=>{const n=num();wa.href=n?'https://wa.me/'+n+'?text='+encodeURIComponent(D.texto):'#';wa.setAttribute('aria-disabled',n?'false':'true')};
+  tel.addEventListener('input',()=>{atualiza();if(num()){try{localStorage.setItem('informativo-whats',tel.value)}catch(e){}}});
+  atualiza();
+  $('#copia').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(D.texto);msg('Texto copiado. Cole no WhatsApp.')}catch(e){msg('Não consegui copiar. Abra "Ver o texto da mensagem" e copie.')}});
+  let files=null;
+  (async()=>{try{if(!navigator.canShare)return;files=await Promise.all(D.imagens.map(async(s,i)=>{const b=await (await fetch(s)).blob();return new File([b],D.nome+'-'+(i+1)+'.png',{type:'image/png'})}));if(navigator.canShare({files}))$('#share').hidden=false}catch(e){}})();
+  $('#share').addEventListener('click',async()=>{try{await navigator.share({files});msg('Escolha o WhatsApp e o contato ou grupo.')}catch(e){if(e&&e.name!=='AbortError')msg('Este aparelho não permitiu compartilhar as imagens.')}});
+}
+}
+</script>
+</body>
+</html>
