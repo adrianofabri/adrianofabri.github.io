@@ -200,11 +200,14 @@ async function carregarLogo(){
 /* ---------- mensagem / whatsapp ---------- */
 /* ---------- link do paciente (domínio próprio) ---------- */
 /* O servidor ainda devolve o endereço antigo (github.io); aqui ele é trocado pelo domínio próprio. */
-const DOMINIO_PRECONSULTA="https:\/\/adrianodomingues.app/preconsulta/";
-const linkPaciente=l=>String(l||"").replace(/^https?:\/\/(www\.)?adrianofabri\.github\.io\/preconsulta[/]/i,DOMINIO_PRECONSULTA);
+const DOMINIO_PRECONSULTA="https:\/\/adrianodomingues.app";
+/* Troca qualquer endereço antigo (com ou sem barra no fim, em qualquer parte do texto) pelo domínio próprio. */
+const linkPaciente=l=>String(l||"")
+  .replace(/(https?:\/\/)?(www\.)?adrianofabri\.github\.io(?=[/]preconsulta)/gi,DOMINIO_PRECONSULTA)
+  .replace(/(adrianodomingues\.app[/]preconsulta)(?=[?#])/gi,"$1/");
 function mensagem(it){
   const pn=titulo(it.nome).split(" ")[0];
-  return String(cfg.msg||"").replace(/\{nome\}/g,pn).replace(/\{link\}/g,()=>linkPaciente(it.link)).replace(/\{dias\}/g,cfg.dias||30).replace(/\{medico\}/g,cfg.medico||"");
+  return linkPaciente(String(cfg.msg||"").replace(/\{nome\}/g,pn).replace(/\{link\}/g,()=>linkPaciente(it.link)).replace(/\{dias\}/g,cfg.dias||30).replace(/\{medico\}/g,cfg.medico||""));
 }
 const waUrl=it=>"https:\/\/wa.me/"+it.whats+"?text="+encodeURIComponent(mensagem(it)); // sem barra dupla literal: o Apps Script corta o que vem depois dela
 const fmtWhats=w=>{const d=String(w||"").replace(/^55/,"");return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:w};
