@@ -1,9 +1,9 @@
 {
   "app": "NutriCore AI / Prescrição Nutricional",
-  "versao": "0.12.29",
+  "versao": "0.12.30",
   "arquivos": {
-    "adrianofabri/nutricore:index.html": "6b4e0a7cd58105f5a092ca837c6afe956c6552c21b02e7e5721ac5b9bd9f6931",
-    "adrianofabri/adrianofabri.github.io:prescricao-metabolica/index.html": "02b4133a08f7fc9043785f1b1afc599fd3232d00f4400fc377ba061014a09dd5"
+    "adrianofabri/nutricore:index.html": "1fec3bb72b6112579d773868761a9f2b853b1cc39fdd02eeb7adbcf94a2913ed",
+    "adrianofabri/adrianofabri.github.io:prescricao-metabolica/index.html": "8579382c92824d128e44b59a700c98bef9f6951f1f16c39e35b82fa94fc1ab38"
   },
   "gerado_por": "apps/nutricore/publicar.py"
 }
