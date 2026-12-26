@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#e6ded0;--surface:#fff;--surface2:#fbf8f3;--ink:#221d16;--muted:#6f675b;--line:#e8e1d5;--line2:#ddd2bf;
---accent:#8a6624;--accent-d:#6f5019;--accent-soft:#f4ecdc;--gold:#b8913f;--gold-l:#d9c08a;
+:root{--bg:#F1F2F4;--surface:#fff;--surface2:#F7F8F9;--ink:#22262D;--muted:#5C636E;--line:#E3E5E9;--line2:#CDD1D8;
+--accent:#74591F;--accent-d:#5B4517;--accent-soft:#F3EEE1;--gold:#B08A39;--gold-l:#D3B56E;
 --ok:#1f7a4d;--ok-soft:#e5f3eb;--info:#2d5f8a;--info-soft:#e8eff6;--warn:#8f5b00;--warn-soft:#fbf0d9;
 --f-display:"Marcellus",Georgia,serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 --r:18px;--sh:0 1px 2px rgba(60,40,10,.04),0 6px 20px rgba(60,40,10,.05);--sh-h:0 2px 4px rgba(60,40,10,.05),0 12px 32px rgba(60,40,10,.09)}
@@ -211,6 +211,25 @@ html[data-theme="dark"] .t-pin{border-color:#5E4E2C}
 html[data-theme="dark"] .aj-nota.err{color:#F2A6A0}
 html[data-theme="dark"] .toast{background:#F7F6F2;color:#111318}
 html[data-theme="dark"] .veu{background:rgba(0,0,0,.55)}
+
+/* design 0.12.34: identidade preto/chumbo/dourado, relevo, sem bege */
+.hero{background:linear-gradient(135deg,#FFFFFF 0%,#EEF0F3 100%);padding-right:72px}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg,#1C2026 0%,#15181D 100%)}
+.hero h1{font-weight:600;font-family:var(--f-body);letter-spacing:-.01em}
+.ver{font-weight:600;font-size:.84rem;color:#5B4517;background:#F3EEE1;border:1px solid #D3B56E}
+html[data-theme="dark"] .ver{color:#D3B56E;background:#2D2A24;border-color:#6E5D3F}
+.theme-btn{top:14px;right:14px;width:44px;height:44px}
+.qt{min-height:128px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,var(--sh)}
+.qt.pri{border-color:#CDD1D8}
+.qt.pri .ic{background:linear-gradient(180deg,#C9A659 0%,#A88448 100%);color:#22262D;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 10px rgba(0,0,0,.18)}
+.qt.main{grid-column:1/-1;flex-direction:row;align-items:center;min-height:96px;padding:18px 20px;background:linear-gradient(180deg,#C9A659 0%,#A88448 100%);border-color:#9C7A31;color:#22262D;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 22px rgba(0,0,0,.18)}
+.qt.main small{color:#3D3216;font-size:.84rem}
+.qt.main b{font-size:1.15rem}
+.qt.main .ic{background:#22262D;color:#D3B56E;box-shadow:none}
+.qt.main .ar{color:#22262D;top:50%;margin-top:-8px}
+.qt.main:hover{border-color:#9C7A31;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 12px 28px rgba(0,0,0,.25)}
+.sec h2{font-family:var(--f-body);font-weight:600}
+@media (max-width:760px){.hero{padding-right:64px}.hero h1{font-size:1.5rem}.hero .dt{display:none}}
 </style>
 <script>try{var ok=sessionStorage.getItem("central-ok")==="1";if(!ok){var ts=+localStorage.getItem("central-ok-ts")||0;if(Date.now()-ts<43200000&&ts<=Date.now()+60000){ok=true;sessionStorage.setItem("central-ok","1")}}if(!ok)document.documentElement.setAttribute("data-lock","1")}catch(e){document.documentElement.setAttribute("data-lock","1")}</script>
 <script>try{var t=localStorage.getItem("central-tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
@@ -271,21 +290,21 @@ html[data-lock="1"] #gate{display:block}
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="Alternar modo escuro" title="Modo escuro">🌙</button>
 </header>
 
-<div class="sec"><h2 id="s-atender">Atender</h2><span>o seu painel de trabalho · profissionais e chaves ficam aqui dentro</span></div>
+<div class="sec"><h2 id="s-atender">Atender</h2><span>seu painel de trabalho · profissionais e chaves ficam lá dentro</span></div>
 <nav class="quick" aria-labelledby="s-atender">
-  <a class="qt pri" href="/prescricao-metabolica/"><span class="ic"><svg class="i"><use href="#i-calc"/></svg></span><span><b>Prescrição Nutricional</b><small>Seu painel · senha</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
+  <a class="qt main" href="/prescricao-metabolica/"><span class="ic"><svg class="i"><use href="#i-calc"/></svg></span><span><b>Prescrição Nutricional</b><small>Abrir meu painel · senha</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
 </nav>
 
 <div class="sec"><h2 id="s-clientes">Clientes</h2><span>o que os médicos e nutricionistas usam e veem</span></div>
 <nav class="quick" aria-labelledby="s-clientes">
   <a class="qt pri" href="https://nutricoreai.app/" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-calc"/></svg></span><span><b>NutriCore AI</b><small>App dos colegas</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
-  <a class="qt" href="https://nutricoreai.app/convite/" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-share"/></svg></span><span><b>Página do convite</b><small>Como o colega vê</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
 </nav>
 
-<div class="sec"><h2 id="s-com">Comunicação</h2><span>mensagens prontas para o WhatsApp</span></div>
+<div class="sec"><h2 id="s-com">Convidar colega</h2><span>convite, página de convite e informativo de novidades</span></div>
 <nav class="quick" aria-labelledby="s-com">
-  <a class="qt pri" href="/informativos/?enviar=1"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><span><b>Informativo</b><small>Novidades aos clientes</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
-  <a class="qt pri" href="/convites/?enviar=1"><span class="ic"><svg class="i"><use href="#i-wa"/></svg></span><span><b>Convite</b><small>Novos clientes</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
+  <a class="qt pri" href="/convites/?enviar=1"><span class="ic"><svg class="i"><use href="#i-wa"/></svg></span><span><b>Enviar convite</b><small>Novos clientes · WhatsApp</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
+  <a class="qt" href="https://nutricoreai.app/convite/" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-share"/></svg></span><span><b>Página do convite</b><small>Como o colega vê</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
+  <a class="qt" href="/informativos/?enviar=1"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><span><b>Informativo</b><small>Novidades aos clientes</small></span><svg class="i ar"><use href="#i-seta"/></svg></a>
 </nav>
 
 <footer><span>NutriCore AI · by MedConecta Brasil · Dr. Adriano Fabri Domingues</span></footer>
