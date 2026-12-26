@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#e6ded0">
+<meta name="theme-color" content="#F1F2F4">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -218,7 +218,7 @@ html[data-theme="dark"] .hero{background:linear-gradient(135deg,#1C2026 0%,#1518
 .hero h1{font-weight:600;font-family:var(--f-body);letter-spacing:-.01em}
 .ver{font-weight:600;font-size:.84rem;color:#5B4517;background:#F3EEE1;border:1px solid #D3B56E}
 html[data-theme="dark"] .ver{color:#D3B56E;background:#2D2A24;border-color:#6E5D3F}
-.theme-btn{top:14px;right:14px;width:44px;height:44px}
+.theme-btn{top:14px;right:14px;width:48px;height:48px}
 .qt{min-height:128px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,var(--sh)}
 .qt.pri{border-color:#CDD1D8}
 .qt.pri .ic{background:linear-gradient(180deg,#C9A659 0%,#A88448 100%);color:#22262D;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 10px rgba(0,0,0,.18)}
@@ -232,7 +232,7 @@ html[data-theme="dark"] .ver{color:#D3B56E;background:#2D2A24;border-color:#6E5D
 @media (max-width:760px){.hero{padding-right:64px}.hero h1{font-size:1.5rem}.hero .dt{display:none}}
 </style>
 <script>try{var ok=sessionStorage.getItem("central-ok")==="1";if(!ok){var ts=+localStorage.getItem("central-ok-ts")||0;if(Date.now()-ts<43200000&&ts<=Date.now()+60000){ok=true;sessionStorage.setItem("central-ok","1")}}if(!ok)document.documentElement.setAttribute("data-lock","1")}catch(e){document.documentElement.setAttribute("data-lock","1")}</script>
-<script>try{var t=localStorage.getItem("central-tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<script>try{var t=localStorage.getItem("medtech-theme")||localStorage.getItem("central-tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <style id="gate-css">
 html[data-lock="1"] body>*:not(#gate):not(script):not(style){display:none!important}
 #gate{display:none;position:fixed;inset:0;z-index:9999;overflow:auto;background:#3b3a3a}
@@ -311,9 +311,12 @@ html[data-lock="1"] #gate{display:block}
 </div>
 <script>
 (function(){var b=document.getElementById("theme-toggle");if(!b)return;
-function apply(d){if(d)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");b.textContent=d?"☀️":"🌙";b.title=d?"Modo claro":"Modo escuro";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#111318":"#e6ded0");}
+function apply(d){if(d)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");b.textContent=d?"☀️":"🌙";b.title=d?"Modo claro":"Modo escuro";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#111318":"#F1F2F4");}
 apply(document.documentElement.getAttribute("data-theme")==="dark");
-b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")!=="dark";apply(d);try{localStorage.setItem("central-tema",d?"dark":"light")}catch(e){}});
+b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")!=="dark";apply(d);try{localStorage.setItem("central-tema",d?"dark":"light");localStorage.setItem("medtech-theme",d?"dark":"light")}catch(e){}});
+/* o app dos colegas fica em outro domínio: leva a escolha de tema pelo link */
+function tl(a){var d=document.documentElement.getAttribute("data-theme")==="dark";a.href="https://nutricoreai.app/?tema="+(d?"dark":"light")}
+Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://nutricoreai.app/"]:not([href*="/convite"])'),function(a){["mousedown","touchstart","focus","click"].forEach(function(ev){a.addEventListener(ev,function(){tl(a)},{passive:true})})});
 })();
 </script>
 <script>
